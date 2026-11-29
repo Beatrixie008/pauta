@@ -714,6 +714,25 @@ html.dk .wkday::before{opacity:.35}
 html.dk body:not(.anon) .top{background:color-mix(in srgb,var(--bgc) 82%,transparent)}
 /* ===== Comemoração ao concluir ===== */
 .cel{position:fixed;z-index:300;pointer-events:none;border-radius:50%}
+
+/* ===== Fundo aurora do Início ===== */
+body.sec-home:not(.anon)::before{content:"";position:fixed;inset:-8%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(2px 2px at 92% 9%,#fff,transparent),radial-gradient(2px 2px at 6% 42%,#fff,transparent),radial-gradient(2.5px 2.5px at 96% 58%,#fff,transparent),radial-gradient(2px 2px at 48% 5%,#fff,transparent),
+  radial-gradient(540px 540px at 8% 0%,color-mix(in srgb,var(--g1,#ff7ac6) 50%,transparent),transparent 70%),
+  radial-gradient(580px 580px at 100% 42%,color-mix(in srgb,var(--g2,#a78bfa) 42%,transparent),transparent 70%),
+  radial-gradient(620px 620px at 0% 108%,color-mix(in srgb,var(--g3,#ffb27a) 52%,transparent),transparent 70%);
+ animation:aurora 30s ease-in-out infinite alternate}
+body.sec-home:not(.anon)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:170px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70C90 20 170 120 270 70C330 40 370 55 400 35L400 150L0 150Z' fill='rgba(255,255,255,.30)'/%3E%3Cpath d='M0 105C100 70 190 140 290 100C340 80 375 88 400 74L400 150L0 150Z' fill='rgba(255,255,255,.38)'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+@keyframes aurora{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2.5%,-2%,0) scale(1.06)}}
+html.dk body.sec-home:not(.anon)::before{opacity:.5}
+html.dk body.sec-home:not(.anon)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70C90 20 170 120 270 70C330 40 370 55 400 35L400 150L0 150Z' fill='rgba(255,255,255,.035)'/%3E%3Cpath d='M0 105C100 70 190 140 290 100C340 80 375 88 400 74L400 150L0 150Z' fill='rgba(255,255,255,.05)'/%3E%3C/svg%3E")}
+body.sec-home:not(.anon) .hmcard,body.sec-home:not(.anon) .hmn{background:color-mix(in srgb,var(--surface) 62%,transparent);border-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 36px -22px rgba(90,30,110,.4)}
+body.sec-home:not(.anon) .hmt{background:color-mix(in srgb,var(--surface) 72%,transparent)}
+body.sec-home:not(.anon) .hmh{box-shadow:0 24px 44px -24px var(--accent)}
+html.dk body.sec-home:not(.anon) .hmcard,html.dk body.sec-home:not(.anon) .hmn{background:color-mix(in srgb,var(--surface) 76%,transparent);border-color:var(--line);box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}
+html.dk body.sec-home:not(.anon) .hmt{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){body.sec-home:not(.anon)::before{animation:none}}
 </style>
 </head>
 <body class="anon boot">
@@ -2505,7 +2524,7 @@ const ICO={home:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",mine:"M5 12.5l4.5 4.5L19 7",proj:
 const DCOL={home:"#d6336c",mine:"#2f9e6f",proj:"#3b82f6",adm:"#16a34a",dem:"#ef4444",iv:"#8b5cf6",note:"#f59e0b",chat:"#0ea5e9",rep:"#6366f1",ia:"#8b5cf6"};
 function dsync(){const d=$("#drawer");if(!d||!me)return;const u=chatUnread(),G=[["Geral",["home","mine","proj"]],["Recursos humanos",["adm","dem","iv"]],["Ferramentas",["note","chat","rep","ia"]]],nm=Object.fromEntries(SECS);let i=0;
   const sv=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]||""}"/></svg>`;
-  d.innerHTML=`<div class="dh"><button class="dx" data-dx aria-label="Fechar menu">×</button><span class="mark${myPh()?" hasph":""}">${esc((me.name||"P")[0].toUpperCase())}</span><div><small class="gr">Olá,</small><b>${esc(me.full||me.name||"Pauta")}</b><small>${esc(me.email||"")}</small></div></div><nav>${G.map(([t,ks])=>`<div class="dg">${t}</div>`+ks.filter(k=>nm[k]).map(k=>`<button style="--i:${i++};--ic:${DCOL[k]||"var(--accent)"}" data-ds="${k}" aria-current="${k===curSec}"><span class="di">${sv(k)}</span><span>${nm[k]}</span>${k==="chat"&&u?`<em>${u}</em>`:""}</button>`).join("")).join("")}</nav><div class="dfoot">${instOn()?"":`<button class="inst" data-dinst><span class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span><span>Instalar aplicativo</span></button>`}<button data-dprof><span class="di">${sv("adm")}</span><span>Perfil e configurações</span></button><button class="out" data-dout><span class="di">${sv("dem")}</span><span>Sair</span></button></div><div class="df">Pauta · versão 57</div>`}
+  d.innerHTML=`<div class="dh"><button class="dx" data-dx aria-label="Fechar menu">×</button><span class="mark${myPh()?" hasph":""}">${esc((me.name||"P")[0].toUpperCase())}</span><div><small class="gr">Olá,</small><b>${esc(me.full||me.name||"Pauta")}</b><small>${esc(me.email||"")}</small></div></div><nav>${G.map(([t,ks])=>`<div class="dg">${t}</div>`+ks.filter(k=>nm[k]).map(k=>`<button style="--i:${i++};--ic:${DCOL[k]||"var(--accent)"}" data-ds="${k}" aria-current="${k===curSec}"><span class="di">${sv(k)}</span><span>${nm[k]}</span>${k==="chat"&&u?`<em>${u}</em>`:""}</button>`).join("")).join("")}</nav><div class="dfoot">${instOn()?"":`<button class="inst" data-dinst><span class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span><span>Instalar aplicativo</span></button>`}<button data-dprof><span class="di">${sv("adm")}</span><span>Perfil e configurações</span></button><button class="out" data-dout><span class="di">${sv("dem")}</span><span>Sair</span></button></div><div class="df">Pauta · versão 58</div>`}
 const dclose=()=>document.body.classList.remove("dopen");
 $("#hamb").onclick=()=>{dsync();document.body.classList.add("dopen")};
 $("#scrim").onclick=dclose;
